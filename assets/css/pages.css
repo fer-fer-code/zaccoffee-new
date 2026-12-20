@@ -60,6 +60,37 @@
   }
 }
 
+/* tablets held upright: lower, so less of a wide picture's sides is cut away and the page's words come sooner */
+@media (min-width: 641px) and (orientation: portrait) {
+  .scene {
+    height: min(84vh, 90vw);
+    height: min(84svh, 90vw);
+  }
+}
+
+/* Contact and Get launch updates: a lower picture, so the ways to reach the brand, or the form, start on the first
+   screen */
+.scene--short {
+  height: 62vh;
+  height: 62svh;
+  min-height: min(420px, 100vh);
+  min-height: min(420px, 100svh);
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .scene--short {
+    height: min(120vw, 58vh);
+    height: min(120vw, 58svh);
+  }
+}
+
+@media (min-width: 641px) and (orientation: portrait) {
+  .scene--short {
+    height: min(62vh, 70vw);
+    height: min(62svh, 70vw);
+  }
+}
+
 .scene__media {
   position: absolute;
   inset: 0;
@@ -171,6 +202,103 @@
   min-height: 0;
   max-height: none;
   padding-top: calc(var(--head-h) + var(--s-8));
+}
+
+/* Products: its words beside its picture, like a product's own page, so it doesn't open like Our Story. On phones
+   and tablets the picture comes first, a little shorter than the other scenes, the title standing on its dark foot
+   and the words and buttons straight under it; on wide screens the name, "Coming soon", the range and the buttons
+   take the left, and the roasted beans the right, sinking into the ground on their left. */
+.scene.scene--split {
+  display: block;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.scene--split .scene__media {
+  position: relative;
+  height: clamp(300px, 64vw, 58vh);
+  height: clamp(300px, 64vw, 58svh);
+}
+
+.scene--split .scene__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s-5);
+  margin-top: calc(-1 * var(--s-8));
+  padding-bottom: var(--s-8);
+}
+
+.scene--split .scene__heading {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.scene--split .scene__pause {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.scene__copy {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.scene__copy .actions {
+  margin-top: var(--s-3);
+}
+
+@media (min-width: 900px) {
+  .scene.scene--split {
+    display: grid;
+    align-items: center;
+    min-height: min(84vh, 1040px);
+    min-height: min(84svh, 1040px);
+    padding-top: var(--head-h);
+  }
+
+  .scene--split .scene__media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 60%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 42%);
+    mask-image: linear-gradient(to right, transparent, #000 42%);
+  }
+
+  /* nothing stands on the picture here, so its foot only softens into the ground */
+  .scene--split .scene__media::after {
+    background:
+      linear-gradient(to bottom, rgba(18, 13, 9, 0.7) 0%, rgba(18, 13, 9, 0.24) calc(var(--head-h) + 48px), rgba(18, 13, 9, 0) calc(var(--head-h) + 180px)),
+      linear-gradient(to top, var(--espresso) 0%, rgba(18, 13, 9, 0) 24%);
+  }
+
+  .scene--split .scene__text {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--s-6) var(--s-5);
+    margin-top: 0;
+    padding-block: var(--s-8);
+  }
+
+  .scene--split .scene__heading,
+  .scene--split .scene__copy {
+    grid-column: 1 / span 5;
+  }
+
+  /* at the foot of the picture, level with the page's right edge (out of the grid: with a grid place it would be
+     measured from a grid line, not from the scene's edge) */
+  .scene--split .scene__pause {
+    grid-row: auto;
+    grid-column: auto;
+    position: absolute;
+    right: max(var(--gutter), (100% - var(--page)) / 2);
+    bottom: clamp(var(--s-6), 6vh, var(--s-8));
+  }
 }
 
 /* ------------------------------------------------------------------ */

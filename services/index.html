@@ -14,8 +14,8 @@
   <link rel="preload" href="../assets/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261220c">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=20261220c">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261220d">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261220d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ZACCOFFEE">
   <meta property="og:title" content="Services — ZACCOFFEE">
@@ -24,10 +24,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="../assets/js/site.js?v=20261220c" defer></script>
-  <script src="../assets/js/scenes.js?v=20261220c" defer></script>
+  <script src="../assets/js/site.js?v=20261220d" defer></script>
+  <script src="../assets/js/scenes.js?v=20261220d" defer></script>
 </head>
 <body class="page page--scene">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-head site-head--scene">
     <a class="site-head__brand" href="../#start"><img src="../assets/img/logo-mark.webp" width="192" height="192" alt="">ZACCOFFEE</a>
     <nav class="site-head__nav" aria-label="Main">
@@ -62,14 +63,14 @@
       <div class="menu__social"><a href="https://www.instagram.com/zaccoffee.ltd/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/zaccoffee/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@zaccoffee.ltd" target="_blank" rel="noopener">TikTok</a></div>
     </div>
   </dialog>
-  <main>
+  <main id="main">
     <header class="scene scene--light">
       <div class="scene__media" aria-hidden="true">
         <picture>
           <source media="(max-width: 640px) and (orientation: portrait)" srcset="../assets/img/photos/scene-cup-portrait.webp" width="900" height="1200">
-          <img class="scene__still" src="../assets/img/photos/scene-cup-lg.webp" srcset="../assets/img/photos/scene-cup-sm.webp 600w, ../assets/img/photos/scene-cup-md.webp 1000w, ../assets/img/photos/scene-cup-lg.webp 1600w, ../assets/img/photos/scene-cup-xl.webp 2560w" sizes="(max-aspect-ratio: 3/2) calc(84vh * 16 / 9), 100vw" width="1600" height="900" alt="" fetchpriority="high">
+          <img class="scene__still" src="../assets/img/photos/scene-cup-lg.webp" srcset="../assets/img/photos/scene-cup-sm.webp 600w, ../assets/img/photos/scene-cup-md.webp 1000w, ../assets/img/photos/scene-cup-lg.webp 1600w, ../assets/img/photos/scene-cup-xl.webp 2560w" sizes="(max-aspect-ratio: 3/2) calc(84vh * 16 / 9), 100vw" width="1600" height="900" alt="" fetchpriority="high" style="object-position: 66% 50%">
         </picture>
-        <video class="scene__video" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback>
+        <video class="scene__video" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback style="object-position: 66% 50%">
           <source data-src="../assets/video/scene-cup-portrait-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(max-width: 640px) and (orientation: portrait)">
           <source data-src="../assets/video/scene-cup-portrait-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"' media="(max-width: 640px) and (orientation: portrait)">
           <source data-src="../assets/video/scene-cup-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
@@ -144,11 +145,11 @@
     <p class="signup-dialog__lead">Be the first to know when ZACCOFFEE launches.</p>
     <form class="form signup-form" action="../updates/" method="post" data-form>
           <label class="form__field"><span class="form__label">Email address</span>
-            <input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+            <input type="email" name="email" autocomplete="email" spellcheck="false" maxlength="120" required></label>
           <label class="form__field"><span class="form__label">First name <span class="form__optional">optional</span></span>
             <input type="text" name="first_name" autocomplete="given-name" maxlength="60"></label>
           <div class="form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <input type="hidden" name="token" value="1797729343.5bbab919cc0c64d6cfa87873559fb998998e3aa2236401b238d4306849dd5196">
+          <input type="hidden" name="token" value="1797735888.c4f8d73461961caf5147ad1fed51eff95137f35ca63f1f1044573942c3a70fd9">
           <button class="btn btn--gold" type="submit">Notify me</button>
           <p class="form__note">We’ll only use your email to tell you about the launch. <a href="../privacy/">Privacy</a></p>
           <p class="form__status" role="status" aria-live="polite"></p>
