@@ -330,7 +330,9 @@
   max-width: 34em;
 }
 
-/* Our Story: the story to the left, the gold logo on its light panel to the right, staying in view beside it */
+/* Our Story: the story, then the gold logo on its light panel across the page under it (20.12: beside the text,
+   a quarter of the page wide, it looked small) — the wide panel from 560 px up, on phones the 4:5 one cut square,
+   the logo in its middle whole */
 .story {
   display: grid;
   align-items: start;
@@ -348,26 +350,21 @@
 }
 
 .story__mark {
-  width: min(100%, 300px);
   margin: 0;
 }
 
 .story__logo {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
   border-radius: 3px;
 }
 
-/* under the text on narrower screens: smaller and square (the logo sits in the middle of the panel and stays whole),
-   so the light panel stays a small thing on the dark page */
-@media (max-width: 899px) {
-  .story__mark {
-    width: min(100%, 260px);
-  }
-
+@media (min-width: 560px) {
   .story__logo {
-    aspect-ratio: 1;
-    object-fit: cover;
+    aspect-ratio: 12 / 5; /* the wide panel, 2400x1000 */
   }
 }
 
@@ -504,10 +501,7 @@
   }
 
   .story__mark {
-    position: sticky;
-    top: calc(var(--head-h) + var(--s-7));
-    grid-column: 9 / span 4;
-    width: 100%;
+    grid-column: 1 / -1;
   }
 
   .meet__photo {

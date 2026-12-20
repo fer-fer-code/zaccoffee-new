@@ -3,8 +3,12 @@
  * - The script in <head> decides before the first paint whether the intro shows (class "intro-on"): not when the
  *   address has a #hash (links back from inner pages), not for reduced motion, not when the admin set it to "off",
  *   and with "first" only on someone's first visit. ?intro always shows it.
- * - The film starts muted (browsers only allow sound after a tap): "Sound on" turns the sound on, and it stays on
- *   for the logo video.
+ * - When the film opens by itself it starts muted (browsers only allow sound after a tap), and "Sound on" is the
+ *   button in focus: it, or a tap anywhere on the picture (on phones people tap a silent video), turns the sound on,
+ *   and it stays on for the logo video. "Watch the film" is a tap itself, so the film it starts has its sound at
+ *   once. On iPhone a video may start with sound only from a tap of its own: the tap that gives the film its sound
+ *   also starts and stops the logo video, and if a browser still won't start that one with sound, it plays without
+ *   (rather than being skipped).
  * - When the film ends, the logo video plays in its place: out of the film's dark end the light grey comes up, the
  *   screen round the picture with it, the logo settles and the menu rises. Its last frame is the start screen, so when
  *   it ends the intro melts away and the home page is there, its menu clickable.
@@ -75,6 +79,27 @@
     soundLabel.textContent = on ? "Sound off" : "Sound on";
   };
 
+  // iPhone lets each video start with sound only from a tap: the logo video comes after the film, so the tap that
+  // gives the film its sound also starts and stops it at once (muted, hidden), which counts
+  const prime = () => {
+    if (cur !== film || !video.paused || video.dataset.primed) return;
+    video.dataset.primed = "1";
+    load(video);
+    const started = video.play();
+    video.pause();
+    if (started) started.catch(() => {});
+  };
+
+  const soundOn = () => {
+    const v = cur;
+    v.volume = 0;
+    v.muted = false;
+    if (v.paused && !v.ended) v.play().catch(() => {});
+    fadeVolume(1, 1200);
+    prime();
+    updateSound();
+  };
+
   // the screen round the logo video comes up from espresso with the video's own fade-in (the same curve as
   // tools/video/intro_menu.py), and the buttons turn dark once it is light
   const setLight = (light) => {
@@ -118,11 +143,19 @@
     try {
       await video.play();
     } catch {
-      finish();
+      // a browser that won't start it with sound: without sound, rather than not at all
+      if (video.muted || !active || cur !== video) return finish();
+      video.muted = true;
+      updateSound();
+      try {
+        await video.play();
+      } catch {
+        finish();
+      }
     }
   }
 
-  async function show() {
+  async function show(withSound = false) {
     if (active) return;
     active = true;
     clearTimeout(leaving);
@@ -139,12 +172,31 @@
     [film, video].forEach((v) => {
       v.muted = true;
     });
+    // started by a tap ("Watch the film"): with its sound at once
+    if (withSound) {
+      film.volume = 1;
+      film.muted = false;
+    }
     updateSound();
     bar.style.transform = "scaleX(0)";
-    skipBtn.focus({ preventScroll: true });
+    // the button to press first: the sound while there is none, else the way out
+    (film.muted ? soundBtn : skipBtn).focus({ preventScroll: true });
+    const started = film.play();
+    if (withSound) prime();
     try {
-      await film.play();
+      await started;
     } catch {
+      // not allowed with sound after all: without it, as when the film opens by itself
+      if (!film.muted && active && cur === film) {
+        film.muted = true;
+        updateSound();
+        try {
+          await film.play();
+          return;
+        } catch {
+          /* on to the logo video, or the home page */
+        }
+      }
       toVideo();
     }
   }
@@ -201,23 +253,24 @@
   document.querySelectorAll("[data-intro-replay]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      show();
+      show(true);
     });
   });
   soundBtn.addEventListener("click", () => {
-    const v = cur;
-    if (v.muted) {
-      v.volume = 0;
-      v.muted = false;
-      if (v.paused && !v.ended) v.play().catch(() => {});
-      fadeVolume(1, 1200);
-    } else {
-      fadeVolume(0, 400, () => {
-        v.muted = true;
-        updateSound();
-      });
+    if (cur.muted) {
+      soundOn();
+      return;
     }
+    const v = cur;
+    fadeVolume(0, 400, () => {
+      v.muted = true;
+      updateSound();
+    });
     updateSound();
+  });
+  // a tap on the picture gives it its sound (on phones people tap a silent video); the button takes it away again
+  intro.addEventListener("click", (event) => {
+    if (active && cur.muted && !event.target.closest("button, a")) soundOn();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && active) finish();
