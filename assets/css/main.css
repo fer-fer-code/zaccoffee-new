@@ -1517,8 +1517,67 @@ html:has(> body.home) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Products: from the tree to the cup (19.12)                          */
+/* Products: the range (20.12), from the tree to the cup (19.12)      */
 /* ------------------------------------------------------------------ */
+
+/* the forms of the first range side by side, as large as the page allows: a product page shows the product. Each
+   photo sinks into the ground on every side, like the scenes, so the bowl stands on the page itself, with the form's
+   name and one line under it; one under the other on phones, where two side by side would be too small */
+.range {
+  padding: 0 0 var(--s-5); /* no space above: the top of each photo already sinks into the ground */
+}
+
+.range__items {
+  display: grid;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .range__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+}
+
+/* a short screen keeps the photo and its name in view together: the photo gets lower and loses the dark wall above
+   the bowl, never the bowl or the table */
+.range__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  max-height: max(66vh, 420px);
+  max-height: max(66svh, 420px);
+  object-fit: cover;
+  object-position: 50% 100%;
+  background: var(--roast);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent),
+    linear-gradient(to bottom, transparent, #000 30%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent),
+    linear-gradient(to bottom, transparent, #000 30%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+.range__name {
+  margin: var(--s-5) 0 0;
+  color: var(--crema);
+  font-family: var(--serif);
+  font-size: clamp(28px, 0.9vw + 22px, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.range__text {
+  margin: var(--s-2) 0 0;
+  color: var(--husk);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
 
 /* the steps in the order they happen, in words only (20.12: with a photo each they repeated the gallery): on wide
    screens one row read left to right, like the film, each step on its own stretch of the line; three to a row on
