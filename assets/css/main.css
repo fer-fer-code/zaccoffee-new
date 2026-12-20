@@ -1520,9 +1520,9 @@ html:has(> body.home) {
 /* Products: from the tree to the cup (19.12)                          */
 /* ------------------------------------------------------------------ */
 
-/* the steps in the order they happen: on wide screens one row read left to right, like the film; three to a row on
-   tablets; on phones a list, each step's small photo beside its words. Below the photo-and-text block, not in it:
-   the page's photo stays beside the text only */
+/* the steps in the order they happen, in words only (20.12: with a photo each they repeated the gallery): on wide
+   screens one row read left to right, like the film, each step on its own stretch of the line; three to a row on
+   tablets; on phones a list, the step's number beside its words. The number in gold is the point: it is a sequence */
 .journey {
   padding: var(--s-8) 0 var(--s-9);
   counter-reset: step;
@@ -1530,7 +1530,6 @@ html:has(> body.home) {
 
 .journey__steps {
   display: grid;
-  gap: var(--s-5);
   margin: var(--s-7) 0 0;
   padding: 0;
   list-style: none;
@@ -1538,44 +1537,36 @@ html:has(> body.home) {
 
 .journey__step {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--s-4);
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--s-4);
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--line);
   counter-increment: step;
 }
 
-.journey__frame {
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: 3px;
-  background: var(--roast);
+.journey__step:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.journey__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.journey__step::before {
+  content: counter(step);
+  grid-row: 1 / span 2;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums; /* the serif's old-style 1 reads as an I */
+  line-height: 1;
 }
 
-/* the step's number in gold before its name: the order is the point */
 .journey__name {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-3);
   margin: 0;
   color: var(--crema);
   font-family: var(--serif);
   font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
-}
-
-.journey__name::before {
-  content: counter(step);
-  color: var(--gold);
-  font-size: 1.25em;
-  font-variant-numeric: lining-nums; /* the serif's old-style 1 reads as an I */
-  line-height: 1;
 }
 
 .journey__text {
@@ -1589,13 +1580,21 @@ html:has(> body.home) {
 @media (min-width: 760px) {
   .journey__steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-7) var(--s-5);
+    gap: var(--s-6) var(--s-5);
   }
 
-  .journey__step {
+  .journey__step,
+  .journey__step:last-child {
     grid-template-columns: minmax(0, 1fr);
     align-content: start; /* a step with a shorter line keeps its name level with the others */
-    align-items: start;
+    row-gap: var(--s-3);
+    padding: var(--s-5) 0 0;
+    border-bottom: 0;
+  }
+
+  .journey__step::before {
+    grid-row: auto;
+    font-size: 44px;
   }
 }
 
