@@ -97,9 +97,12 @@
   z-index: -1;
 }
 
+/* the picture stops 3 px above the scene's foot, under the shade's opaque end: where the scene's height comes out in a
+   fraction of a pixel, its last row used to show as a thin light line along the foot (21.12, seen on Contact) */
 .scene__media picture {
   position: absolute;
-  inset: 0;
+  inset: 0 0 3px;
+  overflow: hidden;
 }
 
 .scene__still,
@@ -110,6 +113,10 @@
   height: 100%;
   max-width: none;
   object-fit: cover;
+}
+
+.scene__video {
+  height: calc(100% - 3px);
 }
 
 /* the moving picture comes in over the photo once it plays (its first frame is the photo) */
@@ -330,9 +337,9 @@
   max-width: 34em;
 }
 
-/* Our Story: the story, then the gold logo on its light panel across the page under it (20.12: beside the text,
-   a quarter of the page wide, it looked small) — the wide panel from 560 px up, on phones the 4:5 one cut square,
-   the logo in its middle whole */
+/* Our Story: the story, then the chalkboard of the way from the red cherry to the cup across the page under it (since
+   20.12; without it in site.json the gold logo on its light panel comes back: wide from 560 px up, on phones the 4:5
+   one cut square, the logo in its middle whole) */
 .story {
   display: grid;
   align-items: start;
@@ -503,10 +510,27 @@
   max-width: 15em;
 }
 
+/* the founder's photo and his words side by side from tablets up (21.12: under 900 px the photo stood alone at the
+   left, an empty half of the page beside it) */
+@media (min-width: 720px) {
+  .meet__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+  }
+
+  .meet__photo {
+    grid-column: 1 / span 5;
+    max-width: none;
+  }
+
+  .meet__body {
+    grid-column: 7 / span 6;
+  }
+}
+
 /* wide screens: the twelve columns */
 @media (min-width: 900px) {
-  .story,
-  .meet__inner {
+  .story {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--s-5);
   }
@@ -517,15 +541,6 @@
 
   .story__mark {
     grid-column: 1 / -1;
-  }
-
-  .meet__photo {
-    grid-column: 1 / span 5;
-    max-width: none;
-  }
-
-  .meet__body {
-    grid-column: 7 / span 6;
   }
 
   .contact-list--row {
