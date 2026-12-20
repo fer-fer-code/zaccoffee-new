@@ -747,6 +747,21 @@ a {
   margin-right: -4px;
 }
 
+/* the film waiting for a tap (the browser won't start it by itself, or motion is turned down, home.js): its first
+   frame, and "Watch the film" in the place of "Sound on" */
+.intro__play,
+.intro.is-waiting .intro__sound {
+  display: none;
+}
+
+.intro.is-waiting .intro__play {
+  display: inline-flex;
+}
+
+.intro__play svg {
+  margin-left: -4px;
+}
+
 /* a thin gold line along the bottom edge: how much of the video is left */
 .intro__bar {
   position: absolute;
@@ -1514,6 +1529,67 @@ html:has(> body.home) {
   height: 100%;
   object-fit: cover;
   object-position: var(--focus, 50% 50%);
+}
+
+/* a tile that moves (the client's cup clip, 20.12, clips.js): the clip comes in over its photo once it runs, and a
+   small round button in the corner pauses it */
+.gallery__moving {
+  position: relative;
+}
+
+.gallery__clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.gallery__moving.is-playing .gallery__clip {
+  opacity: 1;
+}
+
+.gallery__pause {
+  position: absolute;
+  right: var(--s-2);
+  bottom: var(--s-2);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(18, 13, 9, 0.5);
+  color: var(--crema);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.gallery__pause[hidden] {
+  display: none;
+}
+
+.gallery__pause:hover {
+  border-color: var(--gold);
+}
+
+.gallery__pause svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gallery__pause .icon-resume,
+.gallery__pause.is-paused .icon-pause {
+  display: none;
+}
+
+.gallery__pause.is-paused .icon-resume {
+  display: block;
 }
 
 /* ------------------------------------------------------------------ */

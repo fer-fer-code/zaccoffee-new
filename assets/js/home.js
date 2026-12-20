@@ -1,8 +1,12 @@
 /* ZACCOFFEE — home page: the client's film, then their logo video, then the start screen (the gold logo and its menu).
  *
  * - The script in <head> decides before the first paint whether the intro shows (class "intro-on"): not when the
- *   address has a #hash (links back from inner pages), not for reduced motion, not when the admin set it to "off",
- *   and with "first" only on someone's first visit. ?intro always shows it.
+ *   start screen is reached from the site itself (#start: Back from a section, a reload, the logo in a page's header;
+ *   the same address opened from outside still shows it), not when the admin set it to "off", and with "first" only
+ *   on someone's first visit. ?intro always shows it.
+ * - Where the film may not start by itself (the browser refuses: an iPhone in Low Power Mode, Safari set never to
+ *   play videos by itself, some apps' built-in browsers) or motion is turned down ("intro-still"), it waits on its
+ *   first frame with "Watch the film" where "Sound on" stands: that, or a tap on the picture, starts it with sound.
  * - When the film opens by itself it starts muted (browsers only allow sound after a tap), and "Sound on" is the
  *   button in focus: it, or a tap anywhere on the picture (on phones people tap a silent video), turns the sound on,
  *   and it stays on for the logo video. "Watch the film" is a tap itself, so the film it starts has its sound at
@@ -12,8 +16,8 @@
  * - When the film ends, the logo video plays in its place: out of the film's dark end the light grey comes up, the
  *   screen round the picture with it, the logo settles and the menu rises. Its last frame is the start screen, so when
  *   it ends the intro melts away and the home page is there, its menu clickable.
- * - "Skip intro" or Esc: straight to the home page. If the browser won't play the film it goes to the logo video, if
- *   it won't play that either (e.g. iPhone in Low Power Mode), the home page is there at once.
+ * - "Skip intro" or Esc: straight to the home page. If the browser can't play the film (no file it plays) it goes to
+ *   the logo video; if it can't play that either, the home page is there at once.
  * - "Watch the film" on the start screen plays it all again, from the start.
  */
 (() => {
@@ -29,6 +33,8 @@
   const soundBtn = intro.querySelector(".intro__sound");
   const soundLabel = soundBtn.querySelector(".btn__label");
   const skipBtn = intro.querySelector(".intro__skip");
+  const playBtn = intro.querySelector(".intro__play");
+  const still = root.classList.contains("intro-still");
   const bar = intro.querySelector(".intro__bar span");
   const mode = intro.dataset.mode;
   const fps = Number(intro.dataset.fps) || 24;
@@ -100,6 +106,30 @@
     updateSound();
   };
 
+  const waiting = () => intro.classList.contains("is-waiting");
+
+  // the film may not start by itself, or motion is turned down: its first frame, and "Watch the film" in focus
+  const wait = () => {
+    if (!active || cur !== film) return;
+    film.pause();
+    film.poster = intro.dataset.shape === "tall" ? film.dataset.posterTall : film.dataset.poster;
+    intro.classList.add("is-waiting");
+    playBtn.focus({ preventScroll: true });
+  };
+
+  // "Watch the film", or a tap on the picture while it waits: a tap, so the film starts with its sound
+  const begin = () => {
+    if (!active || !waiting()) return;
+    intro.classList.remove("is-waiting");
+    load(film);
+    film.volume = 1;
+    film.muted = false;
+    updateSound();
+    skipBtn.focus({ preventScroll: true });
+    film.play().catch(() => toVideo()); // refused even now (no file it can play): the logo video, or the home page
+    prime();
+  };
+
   // the screen round the logo video comes up from espresso with the video's own fade-in (the same curve as
   // tools/video/intro_menu.py), and the buttons turn dark once it is light
   const setLight = (light) => {
@@ -166,7 +196,18 @@
     });
     cur = film;
     intro.classList.add("is-film");
+    intro.classList.remove("is-waiting");
     setLight(0);
+    // motion turned down: it waits for a tap, and nothing downloads until then
+    if (still && !withSound) {
+      [film, video].forEach((v) => {
+        v.muted = true;
+      });
+      updateSound();
+      bar.style.transform = "scaleX(0)";
+      wait();
+      return;
+    }
     load(film);
     if (film.currentTime > 0) film.currentTime = 0;
     [film, video].forEach((v) => {
@@ -185,19 +226,24 @@
     if (withSound) prime();
     try {
       await started;
-    } catch {
+    } catch (refused) {
+      if (!active || cur !== film) return;
+      let error = refused;
       // not allowed with sound after all: without it, as when the film opens by itself
-      if (!film.muted && active && cur === film) {
+      if (!film.muted) {
         film.muted = true;
         updateSound();
         try {
           await film.play();
           return;
-        } catch {
-          /* on to the logo video, or the home page */
+        } catch (again) {
+          error = again;
         }
       }
-      toVideo();
+      // not allowed to start by itself at all: its first frame and "Watch the film"; any other failure (no file it
+      // can play): on to the logo video, or the home page
+      if (error && error.name === "NotAllowedError") wait();
+      else toVideo();
     }
   }
 
@@ -216,6 +262,7 @@
         v.pause();
         v.muted = true;
       });
+      intro.classList.remove("is-waiting");
       root.classList.remove("intro-on");
       document.getElementById("start-title")?.focus({ preventScroll: true });
     }, 900);
@@ -268,16 +315,20 @@
     });
     updateSound();
   });
-  // a tap on the picture gives it its sound (on phones people tap a silent video); the button takes it away again
+  playBtn.addEventListener("click", begin);
+  // a tap on the picture starts the film that waits for one, or gives the playing one its sound (on phones people
+  // tap a silent video); the button takes the sound away again
   intro.addEventListener("click", (event) => {
-    if (active && cur.muted && !event.target.closest("button, a")) soundOn();
+    if (!active || event.target.closest("button, a")) return;
+    if (waiting()) begin();
+    else if (cur.muted) soundOn();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && active) finish();
   });
   // back from another page: the page as it was left; a video stopped halfway goes on
   window.addEventListener("pageshow", (event) => {
-    if (!event.persisted || !active || !cur.paused || cur.ended) return;
+    if (!event.persisted || !active || waiting() || !cur.paused || cur.ended) return;
     cur.play().catch(finish);
   });
 
