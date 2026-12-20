@@ -1,0 +1,434 @@
+/* ZACCOFFEE — the new design of the inner pages (20.12.2026, branch zaccoffee-redesign; the pages before it are
+   kept under the tag site-before-redesign). On top of main.css, which keeps the colours, type and buttons.
+
+   Each page opens with one scene across the whole screen: the page's photo, on Our Story, Products and Services its
+   silent moving version made in ElevenLabs from the client's own photo (scenes.js plays it). The scene sinks into the
+   dark ground at its foot, where the page's title stands. Under it, the page on one even grid: twelve columns on
+   wide screens, the text always to the left. Lines only where they divide things (the four principles, the ways to
+   reach the brand, the close of the page); no shadows, no capitals. */
+
+/* the scene starts at the very top, under the header */
+.page.page--scene {
+  padding-top: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* The header over the scene                                           */
+/* ------------------------------------------------------------------ */
+
+/* clear over the picture, the brand in view; solid once the scene has gone up under it (scenes.js adds .is-solid).
+   Without the script it stays solid. */
+.site-head--scene {
+  background: rgba(18, 13, 9, 0.84);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.js .site-head--scene:not(.is-solid) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* ------------------------------------------------------------------ */
+/* The scene                                                           */
+/* ------------------------------------------------------------------ */
+
+.scene {
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: 84vh;
+  height: 84svh;
+  min-height: min(460px, 100vh);
+  min-height: min(460px, 100svh);
+  max-height: 1040px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--espresso);
+}
+
+/* phones held upright: the 3:4 cut of the picture, not quite the whole screen, so the page shows it goes on */
+@media (max-width: 640px) and (orientation: portrait) {
+  .scene {
+    height: min(150vw, 74vh);
+    height: min(150vw, 74svh);
+    min-height: 0;
+  }
+}
+
+.scene__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.scene__media picture {
+  position: absolute;
+  inset: 0;
+}
+
+.scene__still,
+.scene__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* the moving picture comes in over the photo once it plays (its first frame is the photo) */
+.scene__video {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.scene.is-playing .scene__video {
+  opacity: 1;
+}
+
+/* a photo with no moving version drifts very slowly instead */
+.scene__still--drift {
+  animation: still-zoom 26s ease-out both;
+}
+
+/* the shade: darker at the top, so the header reads over any picture; at the foot the picture sinks into the ground,
+   and the title stands on it */
+.scene__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(18, 13, 9, 0.7) 0%, rgba(18, 13, 9, 0.24) calc(var(--head-h) + 48px), rgba(18, 13, 9, 0) calc(var(--head-h) + 180px)),
+    linear-gradient(to top, var(--espresso) 0%, rgba(18, 13, 9, 0.9) 14%, rgba(18, 13, 9, 0.45) 38%, rgba(18, 13, 9, 0) 64%);
+}
+
+/* a light picture (the cup on marble) is shaded deeper all over, so it still belongs to the dark page */
+.scene--light .scene__media::after {
+  background:
+    linear-gradient(to bottom, rgba(18, 13, 9, 0.78) 0%, rgba(18, 13, 9, 0.3) calc(var(--head-h) + 60px), rgba(18, 13, 9, 0) calc(var(--head-h) + 200px)),
+    linear-gradient(to top, var(--espresso) 0%, rgba(18, 13, 9, 0.92) 18%, rgba(18, 13, 9, 0.55) 42%, rgba(18, 13, 9, 0.1) 72%),
+    linear-gradient(rgba(18, 13, 9, 0.22), rgba(18, 13, 9, 0.22));
+}
+
+.scene__text {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding-bottom: clamp(var(--s-6), 6vh, var(--s-8));
+}
+
+.scene__heading {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.scene__title {
+  text-shadow: 0 2px 28px rgba(18, 13, 9, 0.6);
+}
+
+/* "Pause" / "Play": quiet, at the right end of the title's line */
+.scene__pause {
+  flex: none;
+}
+
+.scene__pause .icon-resume,
+.scene__pause.is-paused .icon-pause {
+  display: none;
+}
+
+.scene__pause.is-paused .icon-resume {
+  display: block;
+}
+
+/* on phones just its icon, so it doesn't compete with the title (the word stays for screen readers) */
+@media (max-width: 640px) {
+  .scene__pause {
+    width: 40px;
+    padding: 0;
+  }
+
+  .scene__pause .btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* a page whose photo is missing: just its title, under the header */
+.scene--bare {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding-top: calc(var(--head-h) + var(--s-8));
+}
+
+/* ------------------------------------------------------------------ */
+/* The page under the scene                                            */
+/* ------------------------------------------------------------------ */
+
+.band {
+  padding-block: clamp(var(--s-7), 5vw, 72px);
+}
+
+/* straight after the scene, whose dark foot already gives the room */
+.band--first {
+  padding-top: clamp(var(--s-6), 4vw, 56px);
+}
+
+/* a page's text, the buttons under it (Products, Services, Contact, Get launch updates) */
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.copy .actions {
+  margin-top: var(--s-3);
+}
+
+.copy .signup-form {
+  width: 100%;
+  max-width: 34em;
+}
+
+/* Our Story: the story to the left, the gold logo on its light panel to the right, staying in view beside it */
+.story {
+  display: grid;
+  align-items: start;
+  gap: var(--s-7);
+}
+
+.story__text {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.story__text .slogan {
+  margin-top: var(--s-3);
+}
+
+.story__mark {
+  width: min(100%, 300px);
+  margin: 0;
+}
+
+.story__logo {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* under the text on narrower screens: smaller and square (the logo sits in the middle of the panel and stays whole),
+   so the light panel stays a small thing on the dark page */
+@media (max-width: 899px) {
+  .story__mark {
+    width: min(100%, 260px);
+  }
+
+  .story__logo {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
+
+/* Meet the Founder: his photo, his words beside it, larger than the story's text */
+.meet__inner {
+  display: grid;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.meet__photo {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 3px;
+}
+
+.meet__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+}
+
+.meet__label {
+  color: var(--gold);
+}
+
+.meet__quote {
+  margin: 0;
+  color: var(--crema);
+  font-family: var(--serif);
+  font-size: clamp(30px, 1.5vw + 22px, 46px);
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.meet__quote p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.meet__quote p::before {
+  content: "\201C";
+}
+
+.meet__quote p::after {
+  content: "\201D";
+}
+
+.meet__name {
+  margin: var(--s-2) 0 0;
+  color: var(--husk);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+/* the mission, vision, values and promise: two by two on wider screens, a line between them */
+.pillars {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.pillar {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pillar__label {
+  color: var(--gold);
+}
+
+.pillar__text {
+  max-width: 30em;
+  margin: 0;
+  color: var(--crema);
+  font-family: var(--serif);
+  font-size: clamp(22px, 0.6vw + 18px, 27px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@media (min-width: 760px) {
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-8);
+  }
+}
+
+/* the comments under Our Story keep their own column; the band gives the room above */
+.band .comments {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Contact: the ways to reach the brand side by side on wide screens */
+.copy .contact-list {
+  max-width: none;
+  margin: 0;
+}
+
+/* the close of a page: the launch line and the two buttons */
+.cta {
+  border-top: 1px solid var(--line);
+}
+
+.cta__inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-6);
+}
+
+.cta__title {
+  max-width: 15em;
+}
+
+/* wide screens: the twelve columns */
+@media (min-width: 900px) {
+  .story,
+  .meet__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+  }
+
+  .story__text {
+    grid-column: 1 / span 7;
+  }
+
+  .story__mark {
+    position: sticky;
+    top: calc(var(--head-h) + var(--s-7));
+    grid-column: 9 / span 4;
+    width: 100%;
+  }
+
+  .meet__photo {
+    grid-column: 1 / span 5;
+    max-width: none;
+  }
+
+  .meet__body {
+    grid-column: 7 / span 6;
+  }
+
+  .contact-list--row {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: var(--s-5);
+    border-block: 1px solid var(--line);
+  }
+
+  .contact-list--row > div,
+  .contact-list--row > div:last-child {
+    padding: var(--s-5) 0;
+    border: 0;
+  }
+
+  .cta__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: var(--s-8);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+/* less motion: the photos stay still and the moving pictures never load (scenes.js) */
+@media (prefers-reduced-motion: reduce) {
+  .scene__still--drift {
+    animation: none !important;
+  }
+
+  .scene__video {
+    display: none;
+  }
+}
+
+@media print {
+  .scene__video,
+  .scene__pause {
+    display: none;
+  }
+}
