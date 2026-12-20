@@ -368,6 +368,21 @@
   }
 }
 
+/* the chalkboard in its place since 20.12: tall on phones, wide from 720 px (the <source> in story_html) */
+.story__board {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 3px;
+}
+
+@media (min-width: 720px) {
+  .story__board {
+    aspect-ratio: 16 / 9;
+  }
+}
+
 /* Meet the Founder: his photo, his words beside it, larger than the story's text */
 .meet__inner {
   display: grid;
