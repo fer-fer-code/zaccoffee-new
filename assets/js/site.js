@@ -39,7 +39,8 @@
     });
   }
 
-  // the forms send in the background and show the answer; the static preview (no server) says so instead
+  // the forms send in the background and show the answer; the static copy (no server: GitHub Pages) asks people to
+  // email instead, at the address the page carries (data-static)
   document.querySelectorAll("form[data-form]").forEach((form) => {
     const status = form.querySelector(".form__status");
     const say = (message, ok) => {
@@ -50,7 +51,14 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (root.hasAttribute("data-static")) {
-        say("This is a preview copy of the site: the form will work once the site is on its hosting.", false);
+        const email = root.getAttribute("data-static");
+        say("The form isn’t connected yet.", false);
+        if (email) {
+          const link = document.createElement("a");
+          link.href = `mailto:${email}`;
+          link.textContent = email;
+          status.append(" Please email us at ", link, ".");
+        }
         return;
       }
       form.classList.add("is-sending");
