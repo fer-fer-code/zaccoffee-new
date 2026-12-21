@@ -1,12 +1,13 @@
-/* ZACCOFFEE — a moving tile in the gallery (20.12.2026: the client's clip of the black cup, tools/build_cup_clip.sh).
- * The clip (silent, a few seconds on a loop) loads only once its tile is on screen, and not at all for people who ask
- * for less motion or less data; it plays only while the tile is in view and the tab is open, comes in over the photo
- * once it runs, and the button in its corner pauses it for good (and plays it again). The scenes at the top of the
- * other pages work the same way (scenes.js). Without this script the tile shows the photo. */
+/* ZACCOFFEE — a photo that moves (20.12.2026: the client's clip of the cup, tools/build_cup_clip.sh): on Our Story
+ * before the comments since 21.12 (it was a tile in the gallery, which still shows any photo with a clip this way).
+ * The clip (silent, a few seconds on a loop) loads only once it is on screen, and not at all for people who ask for
+ * less motion or less data; it plays only while it is in view and the tab is open, comes in over the photo once it
+ * runs, and the button in its corner pauses it for good (and plays it again). The scenes at the top of the pages
+ * work the same way (scenes.js). Without this script the photo stays. */
 (() => {
   "use strict";
 
-  const tiles = document.querySelectorAll(".gallery__moving");
+  const tiles = document.querySelectorAll(".moving");
   if (!tiles.length || !("IntersectionObserver" in window)) return;
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -15,8 +16,8 @@
   if (calm.matches || lean) return;
 
   tiles.forEach((tile) => {
-    const video = tile.querySelector(".gallery__clip");
-    const pause = tile.querySelector(".gallery__pause");
+    const video = tile.querySelector(".moving__video");
+    const pause = tile.querySelector(".moving__pause");
     if (!video || !pause) return;
     let loaded = false;
     let inView = false;

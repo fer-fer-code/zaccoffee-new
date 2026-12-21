@@ -489,6 +489,48 @@
   border-top: 0;
 }
 
+/* the moving cup before "Leave a comment" (21.12, the client; it was a tile in the gallery): above the comments on
+   phones, its whole frame; from 720 px at the left with the comments beside it, on the twelve columns of the
+   founder's block, and it stays in view while a long list of comments scrolls past */
+.cup-row {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.cup-row__clip {
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--roast);
+}
+
+.cup-row__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 720px) {
+  .cup-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    align-items: start;
+  }
+
+  .cup-row__clip {
+    position: sticky;
+    top: calc(var(--head-h) + var(--s-5));
+    grid-column: 1 / span 5;
+    max-width: none;
+  }
+
+  .cup-row .comments {
+    grid-column: 7 / span 6;
+  }
+}
+
 /* Contact: the ways to reach the brand side by side on wide screens */
 .copy .contact-list {
   max-width: none;
