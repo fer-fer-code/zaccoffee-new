@@ -24,7 +24,7 @@
     if (mode === "off" || (mode === "first" && seen)) show = false;
     if (/[?&]intro\b/.test(location.search)) show = true;
     if (show) { r.classList.add("intro-on"); if (still) r.classList.add("intro-still"); } })(document);</script>
-  <link rel="stylesheet" href="assets/css/main.css?v=20261221f">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261221g">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ZACCOFFEE">
   <meta property="og:title" content="ZACCOFFEE — From Our Soil to Your Soul">
@@ -35,8 +35,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fer-fer-code.github.io/zaccoffee-new/#organization","name":"ZACCOFFEE","url":"https://fer-fer-code.github.io/zaccoffee-new/","logo":"https://fer-fer-code.github.io/zaccoffee-new/assets/img/logo-gold.webp","description":"ZACCOFFEE is a coffee brand from Uganda, sharing Ugandan coffee with the world. Its first range of whole bean and ground coffee is on its way.","slogan":"From Our Soil to Your Soul.","email":"info@zaccoffee.com","foundingLocation":{"@type":"Place","name":"Uganda"},"areaServed":"Worldwide","sameAs":["https://www.instagram.com/zaccoffee.ltd/","https://www.linkedin.com/company/zaccoffee/","https://www.tiktok.com/@zaccoffee.ltd"],"founder":{"@type":"Person","name":"Ibrahim Muzuula"}},{"@type":"WebSite","@id":"https://fer-fer-code.github.io/zaccoffee-new/#website","url":"https://fer-fer-code.github.io/zaccoffee-new/","name":"ZACCOFFEE","inLanguage":"en","publisher":{"@id":"https://fer-fer-code.github.io/zaccoffee-new/#organization"}},{"@type":"WebPage","@id":"https://fer-fer-code.github.io/zaccoffee-new/#webpage","url":"https://fer-fer-code.github.io/zaccoffee-new/","name":"ZACCOFFEE — From Our Soil to Your Soul","description":"ZACCOFFEE is a coffee brand from Uganda, sharing Ugandan coffee with the world. Its first range of whole bean and ground coffee is on its way.","inLanguage":"en","isPartOf":{"@id":"https://fer-fer-code.github.io/zaccoffee-new/#website"},"about":{"@id":"https://fer-fer-code.github.io/zaccoffee-new/#organization"}}]}</script>
-  <script src="assets/js/site.js?v=20261221f" defer></script>
-  <script src="assets/js/home.js?v=20261221f" defer></script>
+  <script src="assets/js/site.js?v=20261221g" defer></script>
+  <script src="assets/js/home.js?v=20261221g" defer></script>
 </head>
 <body class="home">
   <!-- The intro, full screen over the start screen: the client's film, from the coffee tree to the cup
@@ -44,12 +44,13 @@
        (tools/build_intro_menu.sh, never cropped): out of the film's dark end the light grey comes up, the logo
        settles and the menu rises line by line; its last frame is the start screen, so when it ends the intro melts
        away and the home page is there, its menu clickable.
-       Opening by itself it starts muted (browsers require it): "Sound on" or a tap on the picture turns the sound
-       on, and it carries on into the logo video; "Watch the film" (a tap) starts it with its sound. "Sound on" and
-       "Skip intro" (straight to the home page) are always visible. Where it may not start by itself (an iPhone in
-       Low Power Mode, a browser set never to play videos by itself, some apps' built-in browsers) or motion is turned
-       down, it waits on its first frame (data-poster, tools/build_film_poster.sh) with "Watch the film" in the
-       place of "Sound on": that, or a tap on the picture, starts it with its sound.
+       It always tries to start with its sound. Opening by itself, most browsers refuse sound until the visitor taps or
+       clicks (no site can change that); then it starts muted, and the gold "Sound on" or a tap on the picture turns
+       the sound on, and it carries on into the logo video; "Watch the film" (a tap) starts it with its sound.
+       "Sound on" and "Skip intro" (straight to the home page) are always visible. Where it may not start by itself
+       (an iPhone in Low Power Mode, a browser set never to play videos by itself, some apps' built-in browsers) or
+       motion is turned down, it waits on its first frame (data-poster, tools/build_film_poster.sh) with "Watch the
+       film" in the place of "Sound on": that, or a tap on the picture, starts it with its sound.
        Nothing downloads until home.js decides to show it (the sources only have data-src). Each browser takes the
        first file it can play: phones in portrait the 1080x1920 cuts (HEVC for iPhone, else H.264); others AV1 (Chrome,
        Firefox, Edge), HEVC (Safari), H.264 (older browsers). -->
@@ -57,21 +58,21 @@
        data-fps="24" data-fade="14">
     <div class="intro__frame">
       <video class="intro__film" muted playsinline preload="none"
-             data-poster="assets/img/film-poster.webp?v=20261221f" data-poster-tall="assets/img/film-poster-portrait.webp?v=20261221f"
+             data-poster="assets/img/film-poster.webp?v=20261221g" data-poster-tall="assets/img/film-poster-portrait.webp?v=20261221g"
              aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
-        <source data-src="assets/video/film-portrait-hevc.mp4?v=20261221f" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"' media="(orientation: portrait)">
-        <source data-src="assets/video/film-portrait.mp4?v=20261221f" type='video/mp4; codecs="avc1.640029, mp4a.40.2"' media="(orientation: portrait)">
-        <source data-src="assets/video/film-av1.mp4?v=20261221f" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
-        <source data-src="assets/video/film-hevc.mp4?v=20261221f" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"'>
-        <source data-src="assets/video/film.mp4?v=20261221f" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
+        <source data-src="assets/video/film-portrait-hevc.mp4?v=20261221g" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"' media="(orientation: portrait)">
+        <source data-src="assets/video/film-portrait.mp4?v=20261221g" type='video/mp4; codecs="avc1.640029, mp4a.40.2"' media="(orientation: portrait)">
+        <source data-src="assets/video/film-av1.mp4?v=20261221g" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
+        <source data-src="assets/video/film-hevc.mp4?v=20261221g" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"'>
+        <source data-src="assets/video/film.mp4?v=20261221g" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
       </video>
       <video class="intro__video" muted playsinline preload="none"
              aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
-        <source data-src="assets/video/intro-portrait-hevc.mp4?v=20261221f" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"' media="(orientation: portrait)">
-        <source data-src="assets/video/intro-portrait.mp4?v=20261221f" type='video/mp4; codecs="avc1.640029, mp4a.40.2"' media="(orientation: portrait)">
-        <source data-src="assets/video/intro-av1.mp4?v=20261221f" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
-        <source data-src="assets/video/intro-hevc.mp4?v=20261221f" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"'>
-        <source data-src="assets/video/intro.mp4?v=20261221f" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+        <source data-src="assets/video/intro-portrait-hevc.mp4?v=20261221g" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"' media="(orientation: portrait)">
+        <source data-src="assets/video/intro-portrait.mp4?v=20261221g" type='video/mp4; codecs="avc1.640029, mp4a.40.2"' media="(orientation: portrait)">
+        <source data-src="assets/video/intro-av1.mp4?v=20261221g" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
+        <source data-src="assets/video/intro-hevc.mp4?v=20261221g" type='video/mp4; codecs="hvc1.2.4.L123.B0, mp4a.40.2"'>
+        <source data-src="assets/video/intro.mp4?v=20261221g" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
       </video>
     </div>
     <div class="intro__ui">
@@ -91,8 +92,8 @@
       <h1 class="visually-hidden" id="start-title" tabindex="-1">ZACCOFFEE</h1>
       <div class="start__frame">
         <picture>
-          <source media="(orientation: portrait)" srcset="assets/img/intro-end-portrait.jpg?v=20261221f" width="1080" height="1920">
-          <img class="start__picture" src="assets/img/intro-end.jpg?v=20261221f" width="1920" height="1080" alt="" fetchpriority="high">
+          <source media="(orientation: portrait)" srcset="assets/img/intro-end-portrait.jpg?v=20261221g" width="1080" height="1920">
+          <img class="start__picture" src="assets/img/intro-end.jpg?v=20261221g" width="1920" height="1080" alt="" fetchpriority="high">
         </picture>
         <nav aria-label="Sections">
           <ul class="start__menu">

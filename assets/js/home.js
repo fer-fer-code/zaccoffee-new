@@ -7,12 +7,14 @@
  * - Where the film may not start by itself (the browser refuses: an iPhone in Low Power Mode, Safari set never to
  *   play videos by itself, some apps' built-in browsers) or motion is turned down ("intro-still"), it waits on its
  *   first frame with "Watch the film" where "Sound on" stands: that, or a tap on the picture, starts it with sound.
- * - When the film opens by itself it starts muted (browsers only allow sound after a tap), and "Sound on" is the
- *   button in focus: it, or a tap anywhere on the picture (on phones people tap a silent video), turns the sound on,
- *   and it stays on for the logo video. "Watch the film" is a tap itself, so the film it starts has its sound at
- *   once. On iPhone a video may start with sound only from a tap of its own: the tap that gives the film its sound
- *   also starts and stops the logo video, and if a browser still won't start that one with sound, it plays without
- *   (rather than being skipped).
+ * - The film always tries to start with its sound. Opening by itself, only some browsers allow it (Chrome and Edge,
+ *   for someone who has already listened to it on this site); the others allow sound only after a tap or a click on
+ *   the page, and no site can change that (21.12 the user asked for the sound from the start). Refused, it starts
+ *   muted, and "Sound on" is the gold button in focus: it, or a tap anywhere on the picture (on phones people tap a
+ *   silent video), turns the sound on, and it stays on for the logo video. "Watch the film" is a tap itself, so the
+ *   film it starts has its sound at once. On iPhone a video may start with sound only from a tap of its own: the tap
+ *   that gives the film its sound also starts and stops the logo video, and if a browser still won't start that one
+ *   with sound, it plays without (rather than being skipped).
  * - When the film ends, the logo video plays in its place: out of the film's dark end the light grey comes up, the
  *   screen round the picture with it, the logo settles and the menu rises. Its last frame is the start screen, so when
  *   it ends the intro melts away and the home page is there, its menu clickable.
@@ -78,8 +80,8 @@
     fadeFrame = requestAnimationFrame(step);
   };
 
-  const updateSound = () => {
-    const on = !cur.muted;
+  // "Sound on" while there is none (gold, main.css: the thing to press), "Sound off" while there is
+  const updateSound = (on = !cur.muted) => {
     soundBtn.classList.toggle("is-on", on);
     soundBtn.setAttribute("aria-pressed", String(on));
     soundLabel.textContent = on ? "Sound off" : "Sound on";
@@ -210,29 +212,31 @@
     }
     load(film);
     if (film.currentTime > 0) film.currentTime = 0;
-    [film, video].forEach((v) => {
-      v.muted = true;
-    });
-    // started by a tap ("Watch the film"): with its sound at once
-    if (withSound) {
-      film.volume = 1;
-      film.muted = false;
-    }
-    updateSound();
+    video.muted = true;
+    // with its sound wherever the browser allows it: after a tap ("Watch the film") every browser does, opening by
+    // itself only some. Until the browser answers, the buttons are as most will answer: "Sound on" offered and in
+    // focus (after a tap: "Sound off", and the way out in focus)
+    film.volume = 1;
+    film.muted = false;
+    updateSound(withSound);
     bar.style.transform = "scaleX(0)";
-    // the button to press first: the sound while there is none, else the way out
-    (film.muted ? soundBtn : skipBtn).focus({ preventScroll: true });
+    (withSound ? skipBtn : soundBtn).focus({ preventScroll: true });
     const started = film.play();
     if (withSound) prime();
     try {
       await started;
+      if (!active || cur !== film) return;
+      updateSound();
+      // it started with its sound by itself: the way out in focus, as after a tap
+      if (!film.muted && document.activeElement === soundBtn) skipBtn.focus({ preventScroll: true });
     } catch (refused) {
       if (!active || cur !== film) return;
       let error = refused;
-      // not allowed with sound after all: without it, as when the film opens by itself
+      // not allowed with sound: without it, and "Sound on" the button to press
       if (!film.muted) {
         film.muted = true;
         updateSound();
+        if (document.activeElement === skipBtn) soundBtn.focus({ preventScroll: true });
         try {
           await film.play();
           return;

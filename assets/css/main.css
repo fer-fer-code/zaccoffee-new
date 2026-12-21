@@ -733,6 +733,22 @@ a {
   outline-color: var(--cognac);
 }
 
+/* the film playing without its sound (the browser wouldn't start it with sound, home.js): "Sound on" is the gold
+   button, the one thing to press; with the sound on it is the quiet "Sound off" again (21.12) */
+.intro .intro__sound:not(.is-on) {
+  border-color: transparent;
+  background: var(--gold);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--espresso);
+}
+
+.intro .intro__sound:not(.is-on):hover {
+  border-color: transparent;
+  background: var(--gold);
+  filter: brightness(1.07);
+}
+
 .intro__sound .icon-on,
 .intro__sound.is-on .icon-off {
   display: none;
