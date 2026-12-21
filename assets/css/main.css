@@ -1270,7 +1270,7 @@ html:has(> body.home) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Forms: "Get launch updates" and "Leave a comment"                   */
+/* Forms: "Get launch updates", "Leave a comment", "Send an enquiry"   */
 /* ------------------------------------------------------------------ */
 
 .form {
@@ -1301,12 +1301,13 @@ html:has(> body.home) {
 }
 
 .form input,
+.form select,
 .form textarea {
   width: 100%;
   padding: var(--s-3) var(--s-4);
   border: 1px solid var(--line-strong);
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.04);
+  background-color: rgba(255, 255, 255, 0.04);
   color: var(--crema);
   font: inherit;
   font-size: 16px;               /* 16 px: phones don't zoom in on focus */
@@ -1319,17 +1320,40 @@ html:has(> body.home) {
   resize: vertical;
 }
 
+/* the enquiry's "What it's about": the browser's own list, with a quiet arrow of the site's in place of the box's */
+.form select {
+  appearance: none;
+  padding-right: calc(var(--s-4) * 2 + 12px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a8988a' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--s-4) center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+/* until a choice is made the list reads "Choose one" in the quiet colour; the choices themselves stay light */
+.form select:invalid {
+  color: var(--husk);
+}
+
+.form select option {
+  background-color: var(--roast);
+  color: var(--crema);
+}
+
 .form input:hover,
+.form select:hover,
 .form textarea:hover {
   border-color: var(--gold);
 }
 
 .form input:focus-visible,
+.form select:focus-visible,
 .form textarea:focus-visible {
   border-color: var(--gold);
   outline: 2px solid var(--gold);
   outline-offset: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 /* the field people can't see: bots fill it in, and the send is refused */

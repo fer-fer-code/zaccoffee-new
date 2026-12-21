@@ -495,6 +495,31 @@
   margin: 0;
 }
 
+/* Contact: "Send an enquiry" under them (21.12), where every Enquire button leads; one column on phones and
+   tablets, from 900 px the heading at the left and the form in the right half */
+.enquiry {
+  border-top: 1px solid var(--line);
+}
+
+.enquiry__inner {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.enquiry__intro {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.enquiry__intro .lead {
+  max-width: 24em;
+}
+
+.enquiry-form {
+  max-width: 34em;
+}
+
 /* the close of a page: the launch line and the two buttons */
 .cta {
   border-top: 1px solid var(--line);
@@ -560,6 +585,20 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     column-gap: var(--s-8);
+  }
+
+  .enquiry__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+  }
+
+  .enquiry__intro {
+    grid-column: 1 / span 5;
+  }
+
+  .enquiry-form {
+    grid-column: 7 / span 6;
+    max-width: none;
   }
 }
 

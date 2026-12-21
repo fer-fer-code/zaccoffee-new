@@ -58,7 +58,7 @@
         const response = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
         const answer = await response.json();
         say(answer.message, answer.ok);
-        if (answer.ok) form.querySelectorAll("input:not([type=hidden]), textarea").forEach((field) => (field.value = ""));
+        if (answer.ok) form.reset();     // every field back to how the page gave it, the enquiry's list too
       } catch {
         form.submit();                   // no answer from the page's script: send it the ordinary way
       } finally {
